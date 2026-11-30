@@ -1,0 +1,18 @@
+{
+  "_info": "Handredigerad data. WEC publicerar inget öppet API – uppdatera kalendern här när nästa säsong släpps (https://www.fiawec.com/en/calendar). Lägg gärna till 'sessions' med tider (UTC) när tidsschemat publiceras.",
+  "wec": {
+    "source": "https://www.fiawec.com/en/news/fia-wec-reveals-nine-round-2027-calendar-as-series-expands/13598",
+    "events": [
+      { "round": null, "name": "Prologue (test)", "place": "Lusail, Qatar", "start": "2027-03-21", "end": "2027-03-22", "test": true },
+      { "round": 1, "name": "Qatar 1812km", "place": "Lusail, Qatar", "start": "2027-03-25", "end": "2027-03-27" },
+      { "round": 2, "name": "6 Hours of Imola", "place": "Imola, Italien", "start": "2027-04-09", "end": "2027-04-11" },
+      { "round": 3, "name": "6 Hours of Silverstone", "place": "Silverstone, Storbritannien", "start": "2027-04-23", "end": "2027-04-25" },
+      { "round": 4, "name": "6 Hours of Spa-Francorchamps", "place": "Spa, Belgien", "start": "2027-05-13", "end": "2027-05-15" },
+      { "round": 5, "name": "24 Hours of Le Mans", "place": "Le Mans, Frankrike", "start": "2027-06-09", "end": "2027-06-13" },
+      { "round": 6, "name": "6 Hours of São Paulo", "place": "Interlagos, Brasilien", "start": "2027-07-09", "end": "2027-07-11" },
+      { "round": 7, "name": "Lone Star Le Mans", "place": "Austin, USA", "start": "2027-09-10", "end": "2027-09-12" },
+      { "round": 8, "name": "6 Hours of Fuji", "place": "Fuji, Japan", "start": "2027-09-24", "end": "2027-09-26" },
+      { "round": 9, "name": "8 Hours of Bahrain", "place": "Sakhir, Bahrain", "start": "2027-11-04", "end": "2027-11-06" }
+    ]
+  }
+}

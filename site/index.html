@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dagens dashboard</title>
+  <meta name="theme-color" content="#0d1117">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌤️</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Titillium+Web:ital,wght@0,400;0,700;0,900;1,900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2/astronomy.browser.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <p class="eyebrow" id="hero-greeting">Hej</p>
+      <h1 id="hero-date">–</h1>
+      <p class="hero-sub"><span id="hero-week">Vecka –</span> · <span id="hero-clock">--:--</span></p>
+      <div class="nameday">
+        <span class="nameday-label">Namnsdag</span>
+        <span class="nameday-names" id="nameday-names">–</span>
+        <span class="nameday-extra" id="nameday-extra"></span>
+      </div>
+    </div>
+    <a class="hero-weather" id="hero-weather" href="#" target="_blank" rel="noopener" title="Öppna på yr.no">
+      <img id="hero-wicon" alt="" width="96" height="96">
+      <div>
+        <div class="hero-temp" id="hero-temp">–°</div>
+        <div class="hero-wdesc" id="hero-wdesc">Nol</div>
+      </div>
+    </a>
+  </div>
+  <div class="hero-alerts" id="hero-alerts"></div>
+</header>
+
+<main class="grid">
+
+  <!-- ================= VÄDER ================= -->
+  <section class="card weather span-8" id="weather">
+    <div class="card-bg" style="--img:url('https://images.unsplash.com/photo-1501630834273-4b5604d2ee31?auto=format&fit=crop&w=1600&q=70')"></div>
+    <div class="card-body">
+      <header class="card-head">
+        <h2>Väder i Nol</h2>
+        <a class="pill" id="yr-link" href="#" target="_blank" rel="noopener">yr.no ↗</a>
+      </header>
+      <div class="hourly" id="hourly"></div>
+      <div class="daily" id="daily"></div>
+      <p class="muted small" id="weather-updated"></p>
+    </div>
+  </section>
+
+  <!-- ================= AVVIKANDE VÄDER + NAMNSDAGAR ================= -->
+  <div class="stack span-4">
+  <section class="card storm" id="storm">
+    <div class="card-bg" style="--img:url('https://images.unsplash.com/photo-1591552265137-99c59d9f4927?auto=format&fit=crop&w=1000&q=70')"></div>
+    <div class="card-body">
+      <header class="card-head"><h2>Värt att veta i veckan</h2></header>
+      <ul class="alerts" id="alerts"></ul>
+    </div>
+  </section>
+
+  <section class="card names" id="names">
+    <div class="card-bg" style="--img:url('https://images.unsplash.com/photo-1771607508623-1971c3f3bf7e?auto=format&fit=crop&w=1000&q=70')"></div>
+    <div class="card-body">
+      <header class="card-head"><h2>Veckans namnsdagar</h2></header>
+      <ul class="name-list" id="name-list"></ul>
+    </div>
+  </section>
+  </div>
+
+  <!-- ================= VALUTA ================= -->
+  <section class="card fx span-6" id="fx">
+    <div class="card-bg" style="--img:url('https://images.unsplash.com/photo-1580519542036-c47de6196ba5?auto=format&fit=crop&w=1200&q=60')"></div>
+    <div class="card-body">
+      <header class="card-head">
+        <h2>Valuta <span class="muted">· kronor per enhet</span></h2>
+        <span class="pill mono" id="fx-date">–</span>
+      </header>
+      <div class="fx-rows" id="fx-rows"></div>
+      <p class="muted small">Källa: Europeiska centralbanken via Frankfurter. Uppdateras bankdagar ca 16:00.</p>
+    </div>
+  </section>
+
+  <!-- ================= UKRAINA ================= -->
+  <section class="card ukraine span-6" id="ukraine">
+    <div class="card-bg" style="--img:url('https://images.unsplash.com/photo-1535222830855-fd60aca7e065?auto=format&fit=crop&w=1200&q=70')"></div>
+    <div class="card-body">
+      <header class="card-head">
+        <h2>Ukraina</h2>
+        <span class="pill" id="ua-day">–</span>
+      </header>
+      <div class="ua-hero">
+        <div class="ua-big" id="ua-personnel">–</div>
+        <div class="ua-big-label">ryska soldater förlorade senaste dygnet<br><span class="muted" id="ua-date"></span></div>
+      </div>
+      <div class="ua-tiles" id="ua-tiles"></div>
+      <details class="dd">
+        <summary>Alla kategorier och totalsiffror</summary>
+        <table class="ua-table" id="ua-table"></table>
+        <p class="small muted">Enligt Ukrainas generalstab (<a id="ua-source" href="#" target="_blank" rel="noopener">originalinlägg</a>), via russianwarship.rip. Siffrorna går inte att verifiera oberoende.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ================= MOTORSPORT ================= -->
+  <section class="card race f1 span-4" id="f1">
+    <div class="card-bg" style="--img:url('https://images.unsplash.com/photo-1774487671647-613e738aa000?auto=format&fit=crop&w=1000&q=70')"></div>
+    <div class="card-body">
+      <header class="card-head"><h2 class="race-title"><span class="series-tag">F1</span> Nästa lopp</h2></header>
+      <div class="race-content" id="f1-content"></div>
+    </div>
+  </section>
+
+  <section class="card race wec span-4" id="wec">
+    <div class="card-bg" style="--img:url('https://images.unsplash.com/photo-1749952649429-4417e106bf83?auto=format&fit=crop&w=1000&q=70')"></div>
+    <div class="card-body">
+      <header class="card-head"><h2 class="race-title"><span class="series-tag">WEC</span> Nästa lopp</h2></header>
+      <div class="race-content" id="wec-content"></div>
+    </div>
+  </section>
+
+  <section class="card race gtwc span-4" id="gtwc">
+    <div class="card-bg" style="--img:url('https://images.unsplash.com/photo-1560692830-04adc2f31119?auto=format&fit=crop&w=1000&q=70')"></div>
+    <div class="card-body">
+      <header class="card-head"><h2 class="race-title"><span class="series-tag">GTWC</span> Europe</h2></header>
+      <div class="race-content" id="gtwc-content"></div>
+    </div>
+  </section>
+
+  <!-- ================= MÅNEN ================= -->
+  <section class="card moon span-7" id="moon">
+    <div class="card-bg" style="--img:url('https://images.unsplash.com/photo-1522030299830-16b8d3d049fe?auto=format&fit=crop&w=1400&q=70')"></div>
+    <div class="card-body">
+      <header class="card-head"><h2>Månen &amp; himlen</h2></header>
+      <div class="moon-main">
+        <svg class="moon-svg" id="moon-svg" viewBox="-110 -110 220 220" aria-hidden="true"></svg>
+        <div class="moon-facts">
+          <div class="moon-phase" id="moon-phase">–</div>
+          <div class="muted" id="moon-illum"></div>
+          <dl class="kv" id="moon-kv"></dl>
+        </div>
+      </div>
+      <div class="eclipses" id="eclipses"></div>
+    </div>
+  </section>
+
+  <!-- ================= MUSIK ================= -->
+  <section class="card music span-5" id="music">
+    <div class="card-bg" style="--img:url('https://images.unsplash.com/photo-1657208431551-cbf415b8ef26?auto=format&fit=crop&w=1000&q=70')"></div>
+    <div class="card-body">
+      <header class="card-head">
+        <h2 id="music-name">somethinglow</h2>
+        <a class="pill spotify" id="spotify-link" href="#" target="_blank" rel="noopener">Spotify ↗</a>
+      </header>
+      <div class="music-main">
+        <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <div>
+          <div class="music-big" id="music-listeners">–</div>
+          <div class="muted">månadslyssnare på Spotify</div>
+          <div class="music-trend" id="music-trend"></div>
+        </div>
+      </div>
+      <svg class="spark music-spark" id="music-spark" viewBox="0 0 300 50" preserveAspectRatio="none"></svg>
+      <details class="dd" id="music-more">
+        <summary>Fler siffror</summary>
+        <div id="music-extra"></div>
+      </details>
+      <p class="small muted">Spotify visar bara månadslyssnare publikt (rullande 28 dagar). Exakta dagliga streams finns i Spotify for Artists.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>Data: <a href="https://api.met.no" target="_blank" rel="noopener">MET Norway / yr.no</a> · ECB/Frankfurter · russianwarship.rip · sholiday.faboul.se · Jolpica F1 · FIA WEC · SRO · Spotify/Deezer · Astronomy Engine. Foton: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>.</p>
+  <p id="generated" class="muted"></p>
+</footer>
+
+</body>
+</html>

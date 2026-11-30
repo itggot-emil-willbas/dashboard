@@ -1,0 +1,15 @@
+{
+  "site_url": "https://itggot-emil-willbas.github.io/dashboard/",
+  "location": {
+    "name": "Nol",
+    "detail": "Nols kyrka, Ale kommun",
+    "lat": 57.9159,
+    "lon": 12.0639,
+    "yr_url": "https://www.yr.no/sv/v%C3%A4der/10-dygn/2-2689537"
+  },
+  "music": {
+    "name": "somethinglow",
+    "spotify_artist_id": "6rnXGXpMiX0Mq6TFuPlc6p",
+    "deezer_artist_id": "195168647"
+  }
+}
